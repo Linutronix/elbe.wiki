@@ -129,3 +129,7 @@ Create a new directory and download important files from the elbe initvm.
     $ elbe control get_file $PROJECT bin-cdrom.iso
     $ elbe control get_file $PROJECT src-cdrom.iso
     $ elbe control get_file $PROJECT sysroot.tar.xz
+
+Optionally delete the project from the elbe initvm. This will delete **all** files generated during this tutorial, thus restoring the elbe initvm back to the state before doing this tutorial.
+
+    $ elbe control del_project $PROJECT
