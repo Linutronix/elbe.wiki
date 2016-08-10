@@ -1,6 +1,6 @@
 This is a brief tutorial based on `devel/elbe-2.0` showing the steps for creating a root filesystem that includes custom Debian packages. In this example the custom Debian packages are a legacy version of libmodbus and the Linux kernel.
 
-The root filesystem is specified in `tutorial.xml`. This will be a root filesystem for the armhf architecture. The only extra packages specified for this root filesystem are the custom debian packages (`linux-image-tutorial-4.4.15` and `libmodbus2`*) as well as `initramfs-tools` so that an initrd will be generated for this kernel.
+The root filesystem is specified in `tutorial.xml`. This will be a root filesystem for the armhf architecture. The only extra packages specified for this root filesystem are the custom Debian packages (`linux-image-tutorial-4.4.15` and `libmodbus2`*) as well as `initramfs-tools` so that an initrd will be generated for this kernel.
 
 ## File: tutorial.xml
     <ns0:RootFileSystem xmlns:ns0="https://www.linutronix.de/projects/Elbe" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" created="2009-05-20T08:50:56" revision="6" xsi:schemaLocation="https://www.linutronix.de/projects/Elbe dbsfed.xsd">
@@ -63,7 +63,7 @@ Note that the custom Debian packages are not available from Debian mirrors. They
 
 Following are the commands used to create an elbe project, build the custom Debian packages, add them to the project local repository, and build the root filesystem, which includes the custom Debian packages.
 
-Create a new pbuild project based on `tutorial.xml`. The project identifier will be written to `/tmp/tutorial.prj`.
+Create a new pbuilder project based on `tutorial.xml`. The project identifier will be written to `/tmp/tutorial.prj`.
 
     $ elbe pbuilder create --xmlfile /tmp/tutorial.xml --writeproject /tmp/tutorial.prj
 
@@ -85,7 +85,7 @@ Build the second custom Debian package (Linux kernel). As with the first custom 
     $ chmod u+x ./installkernel
     $ elbe pbuilder build --project $PROJECT
 
-The newly created Debian package files should be in he parent directory. These have already been added to the project local repository.
+The newly created Debian package files should be in the parent directory. These have already been added to the project local repository.
 
     $ ls /tmp
     elbe
@@ -104,12 +104,12 @@ The newly created Debian package files should be in he parent directory. These h
     tutorial.prj
     tutorial.xml
 
-Build the root filesystem (including binary and source ISO images). The project local repository is automatically included as a package source so the custom packages will be found, installed, and included in the binary and source images.
+Build the root filesystem (including binary and source ISO images). The project local repository is automatically included as a package source so the custom packages will be found, installed to the root filesystem, and included in the binary and source images.
 
     $ elbe control --build-bin --build-sources build $PROJECT
     $ elbe control wait_busy $PROJECT
 
-Optinally build a sysroot environment, which can be useful for creating cross-compiling environments.
+Optionally build a sysroot environment, which can be useful for creating cross-compiling environments.
 
     $ elbe control build_sysroot $PROJECT
 
