@@ -126,6 +126,7 @@ Create a new directory and download important files from the elbe initvm.
     $ elbe control get_file $PROJECT licence.xml
     $ elbe control get_file $PROJECT validation.txt
     $ elbe control get_file $PROJECT elbe-report.txt
+    $ elbe control get_file $PROJECT source.xml
     $ elbe control get_file $PROJECT bin-cdrom.iso
     $ elbe control get_file $PROJECT src-cdrom.iso
     $ elbe control get_file $PROJECT sysroot.tar.xz
