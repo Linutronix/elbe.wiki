@@ -1,6 +1,6 @@
-This is a brief tutorial based on `devel/elbe-2.0` showing the steps for creating a root filesystem that includes custom Debian packages. In this example the custom Debian packages are a legacy version of libmodbus and the Linux kernel.
+This is a brief tutorial based on `devel/elbe-2.0` showing the steps for creating a root filesystem that includes custom Debian packages. In this example the custom Debian packages are minicoredumper and the Linux kernel.
 
-The root filesystem is specified in `tutorial.xml`. This will be a root filesystem for the armhf architecture. The only extra packages specified for this root filesystem are the custom Debian packages (`linux-image-tutorial-4.4.15` and `libmodbus2`*) as well as `initramfs-tools` so that an initrd will be generated for this kernel.
+The root filesystem is specified in `tutorial.xml`. This will be a root filesystem for the armhf architecture. The only extra packages specified for this root filesystem are the custom Debian packages (`linux-image-tutorial-4.4.15` and `minicoredumper`) as well as `initramfs-tools` so that an initrd will be generated for this kernel.
 
 ## File: tutorial.xml
     <ns0:RootFileSystem xmlns:ns0="https://www.linutronix.de/projects/Elbe" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" created="2009-05-20T08:50:56" revision="6" xsi:schemaLocation="https://www.linutronix.de/projects/Elbe dbsfed.xsd">
@@ -45,8 +45,8 @@ The root filesystem is specified in `tutorial.xml`. This will be a root filesyst
             <pkg-list>
                 <pkg>linux-image-tutorial-4.4.15</pkg>
                 <pkg>initramfs-tools</pkg>
-                <pkg>libmodbus2</pkg>
-                <pkg>libmodbus2-dev</pkg>
+                <pkg>minicoredumper</pkg>
+                <pkg>minicoredumper-utils</pkg>
             </pkg-list>
         </target>
     </ns0:RootFileSystem>
@@ -55,8 +55,9 @@ Note that the custom Debian packages are not available from Debian mirrors. They
 
     $ ls /tmp
     elbe
-    libmodbus-2.9.4
     linux-4.4.15
+    minicoredumper-2.0.0
+    minicoredumper_2.0.0.orig.tar.gz
     tutorial.xml
 
 ## Commands
@@ -72,10 +73,10 @@ Store the project identifier to a shell variable for easy reference in the follo
     $ PROJECT=`cat /tmp/tutorial.prj`
     $ elbe control list_projects
 
-Build the first custom Debian package (libmodbus). Change to the root directory of the source code and start the build process. This will upload the source code to the elbe initvm, build the Debian package(s), insert the new Debian package(s) to the project local repository, and download the Debian package files.
+Build the first custom Debian packages (minicoredumper). Change to the root directory of the source code and start the build process. This will upload the source code to the elbe initvm, build the Debian package(s), insert the new Debian package(s) to the project local repository, and download the Debian package files.
 
-    $ cd /tmp/libmodbus-2.9.4
-    $ elbe pbuilder build --project $PROJECT
+    $ cd /tmp/minicoredumper-2.0.0
+    $ elbe pbuilder build --origfile=../minicoredumper_2.0.0.orig.tar.gz --project $PROJECT
 
 Build the second custom Debian package (Linux kernel). As with the first custom package, change to the root directory of the source code. For the Linux kernel it is necessary to first "debianize" the source code (e.g. provide special Debian files necessary for building a Debian package). elbe provides a utility `elbe debianize` to greatly simplify this process. Also, it is necessary to patch the Linux source code so that elbe can create suitable kernel Debian packages. (Note: The patch creates a new file `./installkernel` that must be set to executable. The `patch` tool does **not** do this for you.) Once the source code has been debianized and patched, the build process can begin.
 
@@ -89,18 +90,22 @@ The newly created Debian package files should be in the parent directory. These 
 
     $ ls /tmp
     elbe
-    libmodbus-2.9.4
-    libmodbus2-dev_2.9.4_armhf.deb
-    libmodbus2_2.9.4_armhf.deb
-    libmodbus_2.9.4.dsc
-    libmodbus_2.9.4_armhf.changes
-    libmodbus_2.9.4.tar.xz
+    libminicoredumper2_2.0.0-1_armhf.deb
+    libminicoredumper-dev_2.0.0-1_armhf.deb
     linux-4.4.15
     linux-headers-tutorial-4.4.15_1.0_armhf.deb
     linux-image-tutorial-4.4.15_1.0_armhf.deb
     linux-tutorial-4.4.15_1.0.dsc
     linux-tutorial-4.4.15_1.0.git
     linux-tutorial-4.4.15_1.0_armhf.changes
+    minicoredumper-2.0.0
+    minicoredumper_2.0.0-1_armhf.buildinfo
+    minicoredumper_2.0.0-1_armhf.changes
+    minicoredumper_2.0.0-1_armhf.deb
+    minicoredumper_2.0.0-1.debian.tar.xz
+    minicoredumper_2.0.0-1.dsc
+    minicoredumper_2.0.0.orig.tar.gz
+    minicoredumper-utils_2.0.0-1_armhf.deb
     tutorial.prj
     tutorial.xml
 
