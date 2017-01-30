@@ -1,4 +1,4 @@
-git commit cfd9083109ddc471912e5fb830e8a3eba6a4abbb adds systemd support for starting/stopping the elbe initvm.
+git commit https://github.com/Linutronix/elbe/commit/1904ac17b9438cb8f9fa08f6d4495e30cb6c83d5[systemd-support]cfd9083109ddc471912e5fb830e8a3eba6a4abbb adds systemd support for starting/stopping the elbe initvm.
 
 To start elbe on every system boot run
 
