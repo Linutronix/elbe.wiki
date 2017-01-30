@@ -1,18 +1,21 @@
 git commit https://github.com/Linutronix/elbe/commit/1904ac17b9438cb8f9fa08f6d4495e30cb6c83d5[cfd90831] adds systemd support for starting/stopping the elbe initvm.
 
-To start elbe on every system boot run
+The initvm will be started with UID 0 / root by default.
+The 'elbe initvm *' commands will only work for the configured user.
 
-----
-sudo systemctl enable elbe
-----
-
-The initvm will be started with UID 0 / root.
-The elbe initvm commands will only work for this user.
-To change the user that starts the initvm create the following folder and file containing the username, in this example 'local' (as root).
+To change the user that is used to start the initvm create the following folder and file containing the username. In this example the username is 'local':
 
 ----
 su -
 mkdir -p /etc/systemd/system/elbe.service.d
 echo [Service] > /etc/systemd/system/elbe.service.d/user.conf
 echo User=local >> /etc/systemd/system/elbe.service.d/user.conf
+----
+
+Per default the initvm needs to be stored at '/scratch/elbe'.
+A different path can be configured in '/etc/default/elbe'.
+
+To start the initvm on every system boot run
+----
+sudo systemctl enable elbe
 ----
